@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVIDA // Summer Collection Launch Strategy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Navigation -->
+      <header class="app-header">
+        <div class="header-left">
+          <span class="brand-logo">MOVIDA</span>
+          <span class="header-divider"></span>
+          <span class="campaign-tag">SUMMER '26 PLAYBOOK</span>
+        </div>
+        
+        <div class="mode-toggle-container">
+          <button id="btn-mode-deck" class="toggle-btn active" data-mode="deck">
+            <i data-lucide="presentation"></i>
+            <span>Strategy Deck</span>
+          </button>
+          <button id="btn-mode-dashboard" class="toggle-btn" data-mode="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Interactive Dashboard</span>
+          </button>
+        </div>
+
+        <div class="header-right">
+          <button id="btn-download" class="action-btn-primary">
+            <i data-lucide="download"></i>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Shell -->
+      <main class="app-main">
+        
+        <!-- SECTION 1: STRATEGY DECK (SLIDES VIEW) -->
+        <section id="section-deck" class="view-section active">
+          <div class="deck-container">
+            <div class="slide-window">
+              <!-- Slides will be dynamically rendered here via JS -->
+              <div id="slide-stage" class="slide-stage"></div>
+            </div>
+            
+            <!-- Slide Controls -->
+            <div class="deck-controls">
+              <button id="btn-prev-slide" class="control-btn" aria-label="Previous Slide">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              
+              <div id="slide-indicators" class="slide-indicators"></div>
+              
+              <button id="btn-next-slide" class="control-btn" aria-label="Next Slide">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE DASHBOARD VIEW -->
+        <section id="section-dashboard" class="view-section">
+          <div class="dashboard-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="dashboard-sidebar">
+              <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="overview">
+                  <i data-lucide="sparkles"></i>
+                  <span>Campaign Overview</span>
+                </button>
+                <button class="nav-item" data-tab="calendar">
+                  <i data-lucide="calendar"></i>
+                  <span>Content Calendar</span>
+                </button>
+                <button class="nav-item" data-tab="moodboard">
+                  <i data-lucide="palette"></i>
+                  <span>Visual Mood Board</span>
+                </button>
+                <button class="nav-item" data-tab="influencers">
+                  <i data-lucide="users"></i>
+                  <span>Influencer Shortlist</span>
+                </button>
+                <button class="nav-item" data-tab="storyboard">
+                  <i data-lucide="clapperboard"></i>
+                  <span>Reel Storyboards</span>
+                </button>
+              </nav>
+
+              <div class="sidebar-footer">
+                <div class="quick-stats-mini">
+                  <div class="mini-stat">
+                    <span class="label">Campaign Est. ROI</span>
+                    <span class="value text-success">3.8x</span>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="label">Est. Conversions</span>
+                    <span class="value">14,200</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Main Dashboard Panel -->
+            <div class="dashboard-panel">
+              
+              <!-- Tab A: Campaign Overview -->
+              <div id="tab-overview" class="tab-content active">
+                <div class="tab-header">
+                  <h2>Campaign Overview & Performance Targets</h2>
+                  <p>A data-driven snapshot of the 1-month summer launch collection strategy.</p>
+                </div>
+
+                <div class="overview-metrics-grid">
+                  <div class="metric-card">
+                    <div class="metric-icon bg-coral-light"><i data-lucide="eye" class="text-coral"></i></div>
+                    <div class="metric-info">
+                      <span class="metric-value">1.2M+</span>
+                      <span class="metric-label">Target Impressions</span>
+                    </div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-icon bg-blue-light"><i data-lucide="message-circle" class="text-blue"></i></div>
+                    <div class="metric-info">
+                      <span class="metric-value">5.4%</span>
+                      <span class="metric-label">Target Engagement Rate</span>
+                    </div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-icon bg-green-light"><i data-lucide="heart" class="text-green"></i></div>
+                    <div class="metric-info">
+                      <span class="metric-value">75K+</span>
+                      <span class="metric-label">Total Engagements</span>
+                    </div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-icon bg-yellow-light"><i data-lucide="dollar-sign" class="text-yellow"></i></div>
+                    <div class="metric-info">
+                      <span class="metric-value">$15,000</span>
+                      <span class="metric-label">Allocated Budget</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="overview-grid">
+                  <div class="overview-left">
+                    <div class="content-box">
+                      <h3>Creative Strategy Brief</h3>
+                      <p>The Movida Summer '26 campaign, themed <strong>"#StepIntoMovida"</strong>, centers on movement, transitions, and style comfort. The goal is to capture the college student's leap from boring academic/desk schedules into the vibrant freedom of summer adventures. Every element is designed to generate organic User Generated Content (UGC) through high-tempo transitions and visual hooks.</p>
+                      
+                      <div class="pillar-summary-list">
+                        <div class="pillar-mini-item">
+                          <span class="pillar-num">P1</span>
+                          <div class="pillar-text">
+                            <strong>Aesthetic Styling (OOTDs)</strong>: Showing how Movida coordinates with trending summer outfits.
+                          </div>
+                        </div>
+                        <div class="pillar-mini-item">
+                          <span class="pillar-num">P2</span>
+                          <div class="pillar-text">
+                            <strong>Movement & Transitions</strong>: Captivating, fast-paced transition loops showcasing footwear flexibility.
+                          </div>
+                        </div>
+                        <div class="pillar-mini-item">
+                          <span class="pillar-num">P3</span>
+                          <div class="pillar-text">
+                            <strong>Student/YP Lifestyle</strong>: Relatable comedy and vlog content centering on the summer break transition.
+                          </div>
+                        </div>
+                        <div class="pillar-mini-item">
+                          <span class="pillar-num">P4</span>
+                          <div class="pillar-text">
+                            <strong>Behind the Design</strong>: Spotlighting comfort engineering, breathable knits, and product construction.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="content-box" style="margin-top: 1.5rem;">
+                      <h3>Interactive Campaign Budget & ROI Calculator</h3>
+                      <p>Adjust the sliders below to dynamically forecast reach, engagement, conversions, and ROI metrics.</p>
+                      
+                      <div class="calculator-controls" style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.5rem;">
+                        <div class="slider-group">
+                          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem;">
+                            <span>Influencer Budget (Product Seeding & Fees)</span>
+                            <strong id="val-influencer-budget">$6,000</strong>
+                          </div>
+                          <input type="range" id="slider-influencer" min="2000" max="15000" step="500" value="6000" style="width: 100%; accent-color: var(--primary-coral); background: rgba(255,255,255,0.05); height: 6px; border-radius: 3px; outline: none;">
+                        </div>
+                        
+                        <div class="slider-group">
+                          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem;">
+                            <span>Paid Social Ad Booster (Targeted Ads)</span>
+                            <strong id="val-paid-budget">$3,000</strong>
+                          </div>
+                          <input type="range" id="slider-paid" min="1000" max="8000" step="250" value="3000" style="width: 100%; accent-color: var(--primary-coral); background: rgba(255,255,255,0.05); height: 6px; border-radius: 3px; outline: none;">
+                        </div>
+
+                        <div class="slider-group">
+                          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem;">
+                            <span>Campus Experiential Activations</span>
+                            <strong id="val-experiential-budget">$6,000</strong>
+                          </div>
+                          <input type="range" id="slider-experiential" min="1000" max="10000" step="500" value="6000" style="width: 100%; accent-color: var(--primary-coral); background: rgba(255,255,255,0.05); height: 6px; border-radius: 3px; outline: none;">
+                        </div>
+                      </div>
+
+                      <div style="background-color: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; text-align: center;">
+                        <div>
+                          <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Total Budget</span>
+                          <h4 style="font-size: 1.25rem; color: var(--text-main);" id="calc-total-budget">$15,000</h4>
+                        </div>
+                        <div>
+                          <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Est. Reach</span>
+                          <h4 style="font-size: 1.25rem; color: var(--accent-gold);" id="calc-reach">1.22M</h4>
+                        </div>
+                        <div>
+                          <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Forecasted ROI</span>
+                          <h4 style="font-size: 1.25rem; color: #4CAF50;" id="calc-roi">3.8x</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="overview-right">
+                    <div class="content-box">
+                      <h3>Campaign Phases & Timeline</h3>
+                      <div class="timeline-visual">
+                        <div class="timeline-step">
+                          <div class="step-marker done">1</div>
+                          <div class="step-info">
+                            <strong>Week 1: Tease & Build Hype</strong>
+                            <p>Influencer seeding begins; sneak peeks of summer colors; behind-the-scenes engineering design content.</p>
+                          </div>
+                        </div>
+                        <div class="timeline-step">
+                          <div class="step-marker active">2</div>
+                          <div class="step-info">
+                            <strong>Week 2: Official Launch & Challenge</strong>
+                            <p>Launch official collection; reveal the #StepIntoMovida transition challenge; top-tier influencer drops.</p>
+                          </div>
+                        </div>
+                        <div class="timeline-step">
+                          <div class="step-marker">3</div>
+                          <div class="step-info">
+                            <strong>Week 3: UGC & Community Acceleration</strong>
+                            <p>Promoting consumer submissions; on-campus interactive activations; custom transition audio trend.</p>
+                          </div>
+                        </div>
+                        <div class="timeline-step">
+                          <div class="step-marker">4</div>
+                          <div class="step-info">
+                            <strong>Week 4: FOMO, Re-targeting & Sales</strong>
+                            <p>Limited-edition colors hype; style roundups; interactive polls driving direct purchases.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab B: Content Calendar -->
+              <div id="tab-calendar" class="tab-content">
+                <div class="tab-header">
+                  <div class="header-title-row">
+                    <div>
+                      <h2>4-Week Content Calendar</h2>
+                      <p>Click on any date to inspect the visual brief, captions, hashtags, and scheduling notes.</p>
+                    </div>
+                    <div class="calendar-filters">
+                      <select id="filter-platform" class="filter-select">
+                        <option value="all">All Platforms</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="youtube">YouTube Shorts</option>
+                      </select>
+                      <select id="filter-pillar" class="filter-select">
+                        <option value="all">All Pillars</option>
+                        <option value="Aesthetic">Aesthetic Styling</option>
+                        <option value="Movement">Movement & Transitions</option>
+                        <option value="Lifestyle">Student Lifestyle</option>
+                        <option value="Product">Behind the Design</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="calendar-grid-wrapper">
+                  <div class="calendar-days-header">
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                    <div>Sun</div>
+                  </div>
+                  <div id="calendar-grid" class="calendar-grid">
+                    <!-- Dynamic Calendar Grid Cells rendered via JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab C: Visual Mood Board -->
+              <div id="tab-moodboard" class="tab-content">
+                <div class="tab-header">
+                  <h2>Visual Mood Board & Style Guide</h2>
+                  <p>Visual theme, typography, and color aesthetics tailored to summer lifestyle branding.</p>
+                </div>
+
+                <div class="moodboard-grid">
+                  <!-- Generated Image 1 -->
+                  <div class="moodboard-item item-large">
+                    <img src="/beach_sneakers.png" alt="Trendy summer sneakers on boardwalk" />
+                    <div class="item-overlay">
+                      <h4>Vibe: Golden hour comfort</h4>
+                      <p>Warm tones, lifestyle setting, sand and sun.</p>
+                    </div>
+                  </div>
+                  <!-- Generated Image 2 -->
+                  <div class="moodboard-item">
+                    <img src="/student_campus.png" alt="College student on sunny campus" />
+                    <div class="item-overlay">
+                      <h4>Segment: Campus Life</h4>
+                      <p>Energetic, youthful, bright style matching casual student outfits.</p>
+                    </div>
+                  </div>
+                  <!-- Generated Image 3 -->
+                  <div class="moodboard-item">
+                    <img src="/summer_flatlay.png" alt="Summer essentials flatlay" />
+                    <div class="item-overlay">
+                      <h4>Aesthetic: Summer flatlay</h4>
+                      <p>Styling accessories, clean lighting, pastel hues.</p>
+                    </div>
+                  </div>
+                  <!-- Generated Image 4 -->
+                  <div class="moodboard-item item-medium">
+                    <img src="/rooftop_party.png" alt="Sunset rooftop party" />
+                    <div class="item-overlay">
+                      <h4>Lifestyle: Office to Outdoor Transition</h4>
+                      <p>Social circles, young professional summer nights.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Brand Color Palette and Typography -->
+                <div class="style-guide-box">
+                  <div class="style-section">
+                    <h3>Color Palette (Click to Copy HEX)</h3>
+                    <div class="palette-grid">
+                      <div class="color-swatch" style="--swatch-color: #FF7A59;" data-hex="#FF7A59">
+                        <div class="swatch-color"></div>
+                        <span class="swatch-name">Sunset Orange</span>
+                        <span class="swatch-hex">#FF7A59</span>
+                      </div>
+                      <div class="color-swatch" style="--swatch-color: #EAE5D9;" data-hex="#EAE5D9">
+                        <div class="swatch-color"></div>
+                        <span class="swatch-name">Warm Sand</span>
+                        <span class="swatch-hex">#EAE5D9</span>
+                      </div>
+                      <div class="color-swatch" style="--swatch-color: #1E4D4A;" data-hex="#1E4D4A">
+                        <div class="swatch-color"></div>
+                        <span class="swatch-name">Coastal Teal</span>
+                        <span class="swatch-hex">#1E4D4A</span>
+                      </div>
+                      <div class="color-swatch" style="--swatch-color: #FFD166;" data-hex="#FFD166">
+                        <div class="swatch-color"></div>
+                        <span class="swatch-name">Sunny Gold</span>
+                        <span class="swatch-hex">#FFD166</span>
+                      </div>
+                      <div class="color-swatch" style="--swatch-color: #111111; color: white;" data-hex="#111111">
+                        <div class="swatch-color"></div>
+                        <span class="swatch-name">Carbon Dark</span>
+                        <span class="swatch-hex">#111111</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="style-section typography-display">
+                    <h3>Typography</h3>
+                    <div class="typo-container">
+                      <div class="font-preview outfit-preview">
+                        <span class="font-spec">Outfit (400, 600, 800)</span>
+                        <h4 class="font-headline">Bold & Trend-setting Headlines</h4>
+                        <p class="font-alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 1234567890</p>
+                      </div>
+                      <div class="font-preview inter-preview">
+                        <span class="font-spec">Inter (300, 400, 600)</span>
+                        <p class="font-body">Comfortable and highly readable body copy. Optimized for digital captions, dashboard statistics, and campaign storyboards.</p>
+                        <p class="font-alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 1234567890</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab D: Influencer Directory -->
+              <div id="tab-influencers" class="tab-content">
+                <div class="tab-header">
+                  <h2>Influencer Shortlist (Micro-Creators)</h2>
+                  <p>Hand-picked creators with under 100k followers, showing high engagement and niche relevance.</p>
+                </div>
+
+                <div id="influencer-cards" class="influencer-cards-grid">
+                  <!-- Dynamic Influencer cards populated via JS -->
+                </div>
+              </div>
+
+              <!-- Tab E: Reel Storyboards -->
+              <div id="tab-storyboard" class="tab-content">
+                <div class="tab-header">
+                  <h2>Reel & Short Storyboard Interactive Planner</h2>
+                  <p>Step-through the frame-by-frame visual and audio sequences for each high-engagement video concept.</p>
+                </div>
+
+                <div class="storyboard-container">
+                  <div class="storyboard-selector">
+                    <button class="sb-select-btn active" data-sb="0">
+                      <span class="sb-title">Concept 1: Transition Loop</span>
+                      <span class="sb-subtitle">"Ready, Set, Movida"</span>
+                    </button>
+                    <button class="sb-select-btn" data-sb="1">
+                      <span class="sb-title">Concept 2: Styling Tips</span>
+                      <span class="sb-subtitle">"Style 1 Pair, 3 Ways"</span>
+                    </button>
+                    <button class="sb-select-btn" data-sb="2">
+                      <span class="sb-title">Concept 3: Street Test</span>
+                      <span class="sb-subtitle">"The Shoe Test: Campus Edition"</span>
+                    </button>
+                  </div>
+
+                  <div class="storyboard-player-card">
+                    <div id="sb-player-frame" class="sb-player-frame">
+                      <div class="sb-visual-area">
+                        <!-- Dynamic visual canvas/thumbnail placeholder -->
+                        <div class="sb-badge-overlay">FRAME <span id="sb-frame-num">1</span>/4</div>
+                        <div id="sb-visual-desc" class="sb-visual-desc">Loading visual...</div>
+                        <div id="sb-timeline-progress" style="position: absolute; bottom: 0; left: 0; height: 4px; background-color: var(--primary-coral); width: 0%; transition: width 0.1s linear;"></div>
+                      </div>
+                      
+                      <div class="sb-details-area">
+                        <div class="sb-detail-group">
+                          <label><i data-lucide="video"></i> Camera Action & Transition</label>
+                          <p id="sb-camera-action">Camera action description...</p>
+                        </div>
+                        <div class="sb-detail-group">
+                          <label><i data-lucide="music"></i> Audio & SFX Direction</label>
+                          <p id="sb-audio-dir">Audio direction...</p>
+                        </div>
+                        <div class="sb-detail-group">
+                          <label><i data-lucide="type"></i> Text Overlay</label>
+                          <p id="sb-text-overlay">Text overlay...</p>
+                        </div>
+                        
+                        <div class="sb-player-navigation">
+                          <button id="btn-sb-prev" class="action-btn-secondary"><i data-lucide="chevron-left"></i> Prev</button>
+                          <button id="btn-sb-play" class="action-btn-secondary" style="background-color: rgba(255, 122, 89, 0.1); border-color: rgba(255, 122, 89, 0.3); color: var(--primary-coral);"><i data-lucide="play"></i> Auto Play</button>
+                          <div id="sb-indicator-dots" class="sb-dots"></div>
+                          <button id="btn-sb-next" class="action-btn-secondary">Next <i data-lucide="chevron-right"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Drawers & Modals -->
+      
+      <!-- Calendar Item Detail Drawer -->
+      <div id="calendar-drawer" class="drawer-overlay">
+        <div class="drawer-content">
+          <div class="drawer-header">
+            <div>
+              <span id="drawer-date-label" class="drawer-date-badge">Day 1</span>
+              <h3 id="drawer-title">Post Title Here</h3>
+            </div>
+            <button id="btn-close-drawer" class="close-btn" aria-label="Close details">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="drawer-body">
+            <div class="drawer-section">
+              <div class="drawer-meta-row">
+                <div class="meta-item">
+                  <span class="meta-label">Platform</span>
+                  <span id="drawer-platform" class="meta-value badge">Instagram</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Pillar</span>
+                  <span id="drawer-pillar" class="meta-value badge">Movement</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label">Format</span>
+                  <span id="drawer-format" class="meta-value">Reel</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="drawer-section">
+              <h4>Creative Brief</h4>
+              <p id="drawer-brief">Brief details go here.</p>
+            </div>
+
+            <div class="drawer-section">
+              <h4>Caption Draft</h4>
+              <div class="caption-box">
+                <p id="drawer-caption">Caption goes here.</p>
+                <button id="btn-copy-caption" class="copy-small-btn">
+                  <i data-lucide="copy"></i> Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="drawer-section">
+              <h4>Visual Direction & Transition</h4>
+              <p id="drawer-visual">Visual direction details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Influencer Profile Modal -->
+      <div id="influencer-modal" class="modal-overlay">
+        <div class="modal-content">
+          <button id="btn-close-modal" class="close-btn" aria-label="Close modal">
+            <i data-lucide="x"></i>
+          </button>
+          
+          <div class="modal-hero">
+            <div class="modal-avatar-big" id="modal-avatar">M</div>
+            <div class="modal-title-info">
+              <h3 id="modal-inf-name">Maya Lin</h3>
+              <p id="modal-inf-handle">@mayalinstyles</p>
+              <div class="modal-niche-tags" id="modal-inf-tags">
+                <span class="badge">Fashion Styling</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-body-grid">
+            <div class="modal-stats-column">
+              <div class="stat-box">
+                <span class="label">Followers</span>
+                <span class="value" id="modal-stat-followers">45K</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Engagement Rate</span>
+                <span class="value" id="modal-stat-er">4.5%</span>
+              </div>
+              <div class="stat-box">
+                <span class="label">Audience Focus</span>
+                <span class="value text-small" id="modal-stat-audience">18-24 (Gen Z)</span>
+              </div>
+            </div>
+
+            <div class="modal-details-column">
+              <div class="detail-block">
+                <h4>Audience Alignment Rationale</h4>
+                <p id="modal-rationale">Detailed alignment rationale goes here.</p>
+              </div>
+              <div class="detail-block">
+                <h4>Campaign Role & Deliverables</h4>
+                <p id="modal-role">Detailed campaign role goes here.</p>
+              </div>
+              <div class="detail-block">
+                <h4>Sample Content Collaboration Concept</h4>
+                <p class="highlight-box" id="modal-concept">Content collaboration concept...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
